@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incident upload</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Recruitment fraud incidents</h1>
+    <p>Check a CSV, load it into Postgres, then refresh Power BI.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="upload-title">
+      <h2 id="upload-title">Upload a CSV</h2>
+      <label id="drop" class="drop">
+        <input type="file" id="file" accept=".csv,text/csv">
+        <strong id="file-name">Choose a CSV file, or drop it here</strong>
+        <span>It's checked first. Nothing is saved until you click Load.</span>
+      </label>
+      <p id="message" class="message" role="status" hidden></p>
+
+      <div id="results" hidden>
+        <dl class="figures">
+          <div><dt>New</dt><dd id="n-new"></dd></div>
+          <div><dt>Updated</dt><dd id="n-updated"></dd></div>
+          <div><dt>Already loaded</dt><dd id="n-same"></dd></div>
+          <div class="bad"><dt>Rejected</dt><dd id="n-rejected"></dd></div>
+          <div class="warn"><dt>Warnings</dt><dd id="n-warnings"></dd></div>
+        </dl>
+        <div class="actions">
+          <button id="load" type="button"></button>
+          <button id="download" type="button" class="secondary">Download rejected rows</button>
+        </div>
+        <div id="problems" class="scroll" tabindex="0" aria-label="Rows with problems">
+          <table>
+            <thead><tr><th>Row</th><th>Result</th><th>Incident</th><th>Agency</th><th>Why</th></tr></thead>
+            <tbody id="problem-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="db-title">
+      <h2 id="db-title">What Power BI will see</h2>
+      <dl class="figures">
+        <div><dt>Incidents</dt><dd id="t-incidents">–</dd></div>
+        <div><dt>Grievances</dt><dd id="t-grievances">–</dd></div>
+        <div><dt>Cities</dt><dd id="t-cities">–</dd></div>
+        <div><dt>Latest incident</dt><dd id="t-latest">–</dd></div>
+      </dl>
+      <h3>Recent uploads</h3>
+      <div class="scroll" tabindex="0" aria-label="Recent uploads">
+        <table>
+          <thead><tr><th>When</th><th>File</th><th class="num">New</th><th class="num">Updated</th><th class="num">Rejected</th></tr></thead>
+          <tbody id="upload-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    // Opened by double-click: there is no Python behind the page, so say so.
+    if (location.protocol === "file:") {
+      document.body.innerHTML = '<div style="font:20px/1.6 Segoe UI,sans-serif;max-width:640px;margin:80px auto;padding:0 24px">' +
+        '<h1>Wrong page</h1><p>Uploads don\'t work from this file. Start the app with <b>start.bat</b>, keep its window open, then click:</p>' +
+        '<p><a href="http://localhost:8000">Open the upload page</a></p></div>';
+    }
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

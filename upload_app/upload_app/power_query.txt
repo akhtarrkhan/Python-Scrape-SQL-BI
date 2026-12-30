@@ -1,0 +1,6 @@
+let
+    Source = PostgreSQL.Database("localhost", "recruitment_fraud"),
+    Incidents = Source{[Schema="public",Item="powerbi_incidents"]}[Data],
+    #"Changed Type" = Table.TransformColumnTypes(Incidents,{{"no_grievance", Int64.Type}, {"incident_date", type date}, {"Entity_Pincode", type text}})
+in
+    #"Changed Type"
